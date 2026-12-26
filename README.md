@@ -420,8 +420,6 @@ TX packets):
 ## Credits & license
 
 - **Project, research & watchface:** Harshit (`Itsharshitgoat`).
-- **`  -cli/`:** MIT © 2026 Nik Ships — [`nikships/  -cli`](https://github.com/nikships/  -cli),
-  with the Noise X-Fit 1 wrist integration added. See [`  -cli/LICENSE`](  -cli/LICENSE).
 - **This repository:** MIT © 2026 Harshit — see [`LICENSE`](LICENSE).
 
 > *"Calling Thursday from the watch."* — the wrist tap goes out, the task gets done, and a two-line
