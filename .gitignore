@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Node
+node_modules/
+
+# Local caches and secrets
+.firebase/
+.pytest_cache/
+.ruff_cache/
+cookies.txt
+tokens.json
+agent-cookies.json
+*.har
