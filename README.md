@@ -14,7 +14,7 @@ behind it.
 
 ## What is this repository?
 
-**Thursday** is Harshit's personal Muse agent. This repository is the full working report of the
+**Thursday** is Harshit's personal    agent. This repository is the full working report of the
 project **"Calling Thursday from the watch"**: press a button on your wrist, say what you want, and
 Thursday does the task and sends a short reply back to your wrist.
 
@@ -28,12 +28,12 @@ This repo contains three things:
 
 | Folder | What it is |
 | --- | --- |
-| [`muse-cli/`](muse-cli/) | The terminal harness for muse.ai — CLI, plain chat, full-screen TUI, encrypted gateway tunnel, voice calls, dictation, **and the Noise X-Fit 1 wrist daemon** (`muse-cli wrist` / `/watch`). |
-| [`watchface/`](watchface/) | Custom animated watchface toolchain for the X-Fit 1: builder (`make_face.py`), BLE uploader (`upload_watchface.py`), read-only diagnostics (`watch_diag.py`, `probe_prepare.py`), previews, binaries, upload logs, and the `muse-cli` architecture guide. |
+| [`  -cli/`](  -cli/) | The terminal harness for   .ai — CLI, plain chat, full-screen TUI, encrypted gateway tunnel, voice calls, dictation, **and the Noise X-Fit 1 wrist daemon** (`  -cli wrist` / `/watch`). |
+| [`watchface/`](watchface/) | Custom animated watchface toolchain for the X-Fit 1: builder (`make_face.py`), BLE uploader (`upload_watchface.py`), read-only diagnostics (`watch_diag.py`, `probe_prepare.py`), previews, binaries, upload logs, and the `  -cli` architecture guide. |
 | [`xfit 1 info/ReadME.md`](xfit%201%20info/ReadME.md) | The **X-Fit 1 knowledge base**: 30 sections (~2,000 lines) documenting everything learned about the watch — BLE GATT profile, the AB and protobuf protocols, health data, watchface binary formats, OTA/SDK findings, SoC identification, emoji rendering, and every watchface revision. |
 
-The root [`LICENSE`](LICENSE) is MIT (© 2026 Harshit). `muse-cli/` is MIT-licensed open-source
-software by Nik Ships (see [`muse-cli/LICENSE`](muse-cli/LICENSE)).
+The root [`LICENSE`](LICENSE) is MIT (© 2026 Harshit). `  -cli/` is MIT-licensed open-source
+software by Nik Ships (see [`  -cli/LICENSE`](  -cli/LICENSE)).
 
 ---
 
@@ -42,7 +42,7 @@ software by Nik Ships (see [`muse-cli/LICENSE`](muse-cli/LICENSE)).
 ```
    TAP watch                     SPEAK                         THINK & ACT
 ┌───────────────┐        ┌─────────────────────┐        ┌─────────────────────────┐
-│ Noise X-Fit 1 │  BLE   │ Mac / phone         │  WSS   │ Thursday (Muse agent)   │
+│ Noise X-Fit 1 │  BLE   │ Mac / phone         │  WSS   │ Thursday (   agent)   │
 │ "find my      │───────▶│ shows "Thursday"    │───────▶│ "Watch chat" side chat  │
 │  phone" (0x07)│        │ incoming call,      │ Noise  │ does the task, replies  │
 │               │        │ records microphone, │ tunnel │ in 2 short ASCII lines  │
@@ -54,7 +54,7 @@ software by Nik Ships (see [`muse-cli/LICENSE`](muse-cli/LICENSE)).
               the reply lands on the watch as a tiny notification
 ```
 
-**The loop (as implemented in `muse-cli/src/muse_cli/wrist.py`):**
+**The loop (as implemented in `  -cli/src/  _cli/wrist.py`):**
 
 1. **Tap "find my phone"** on the watch. The watch sends the AB key `0x07` over BLE.
 2. The daemon pushes an incoming call screen from **"Thursday"** to the watch (`0x7F 01 00`) and
@@ -83,16 +83,16 @@ Thursday/
 ├── LICENSE                            ← MIT (© 2026 Harshit)
 ├── .gitignore
 │
-├── muse-cli/                          ← terminal harness for muse.ai (v0.3.38)
+├──   -cli/                          ← terminal harness for   .ai (v0.3.38)
 │   ├── README.md · README.zh.md       ← user guide (install, login, commands, TUI, wrist trigger)
 │   ├── AGENTS.md                      ← contributor / release rules and repo map
 │   ├── pyproject.toml · uv.lock       ← packaging (hatchling), extras: voice, wrist
 │   ├── install.sh · install.ps1       ← one-line installers (uv, CLI, skill, Bun)
 │   ├── docs/PROTOCOL.md               ← gateway protocol notes (auth, Noise tunnel, framing)
 │   ├── docs/TUI.md                    ← full-screen app + bridge protocol reference
-│   ├── skills/muse-cli/SKILL.md       ← agent skill for coding agents
-│   ├── src/muse_cli/
-│   │   ├── cli.py                     ← argparse + 64 cmd_* handlers (muse-cli, trd)
+│   ├── skills/  -cli/SKILL.md       ← agent skill for coding agents
+│   ├── src/  _cli/
+│   │   ├── cli.py                     ← argparse + 64 cmd_* handlers (  -cli, trd)
 │   │   ├── chat.py                    ← plain line-by-line chat
 │   │   ├── tui.py · bridge.py         ← TUI launcher + JSON-lines backend process
 │   │   ├── tui/                       ← full-screen app: TypeScript, React 19, OpenTUI, Bun
@@ -118,7 +118,7 @@ Thursday/
 │   ├── animated_face_rev6.bin         ← kept revision 6 (980,456 B)
 │   ├── preview_full.png · preview_half.png · preview_closed.png · preview_states.png
 │   ├── upload_run8.log … upload_run13.log   ← live upload logs for every revision
-│   └── muse-cli-architecture.md       ← simple 7-layer guide to how muse-cli is built
+│   └──   -cli-architecture.md       ← simple 7-layer guide to how   -cli is built
 │
 └── xfit 1 info/
     └── ReadME.md                      ← the Noise X-Fit 1 knowledge base (30 sections)
@@ -126,26 +126,26 @@ Thursday/
 
 ---
 
-## Part 1 — `muse-cli/`: the terminal harness
+## Part 1 — `  -cli/`: the terminal harness
 
-`muse-cli` is everything between you (or another AI agent) and your Muse agent on your personal
-muse.ai VM. It logs in with your browser cookies, opens one encrypted Noise-XX WebSocket tunnel, and
+`  -cli` is everything between you (or another AI agent) and your    agent on your personal
+  .ai VM. It logs in with your browser cookies, opens one encrypted Noise-XX WebSocket tunnel, and
 exposes the agent through three interfaces:
 
-- **JSON CLI** — `muse-cli <command>` prints JSON, for scripts, `jq`, cron and other agents.
-  `muse-cli raw <method>` reaches all **457** gateway methods.
-- **Plain chat** — `muse-cli chat` (line-by-line, screen-reader friendly).
-- **Full-screen TUI** — `muse-cli tui` (also `trd`, or bare `muse-cli` with Bun installed):
+- **JSON CLI** — `  -cli <command>` prints JSON, for scripts, `jq`, cron and other agents.
+  `  -cli raw <method>` reaches all **457** gateway methods.
+- **Plain chat** — `  -cli chat` (line-by-line, screen-reader friendly).
+- **Full-screen TUI** — `  -cli tui` (also `trd`, or bare `  -cli` with Bun installed):
   TypeScript + React 19 + OpenTUI on Bun, with Chat, Feed, Goals, Ideas, Tasks, Mail and Files views.
-  It never talks to muse.ai directly; it speaks newline-delimited JSON to `bridge.py`, which owns
+  It never talks to   .ai directly; it speaks newline-delimited JSON to `bridge.py`, which owns
   the `Gateway`.
 
 **The 7 layers** (full explanation with diagrams in
-[`watchface/muse-cli-architecture.md`](watchface/muse-cli-architecture.md)):
+[`watchface/  -cli-architecture.md`](watchface/  -cli-architecture.md)):
 
 | Layer | Name | Main files |
 | --- | --- | --- |
-| L7 | Entry points (`muse-cli`, `trd`, bare `muse-cli`, `SKILL.md`) | console scripts, `skills/muse-cli/SKILL.md` |
+| L7 | Entry points (`  -cli`, `trd`, bare `  -cli`, `SKILL.md`) | console scripts, `skills/  -cli/SKILL.md` |
 | L6 | Interfaces (JSON CLI, plain chat, full-screen TUI) | `cli.py`, `chat.py`, `tui/` |
 | L5 | Glue (TUI launcher + bridge, 34 request methods, 12 event types) | `tui.py`, `bridge.py` |
 | L4 | Core gateway (login chain, Noise tunnel, protobuf envelopes) | `gateway.py` |
@@ -153,13 +153,13 @@ exposes the agent through three interfaces:
 | L2 | Feature modules (dictation, voice call, watch, browsers, demo, updates…) | `dictation.py`, `voice_call.py`, `wrist.py`, … |
 | L1 | Package & ops (packaging, installers, tests, CI, site) | `pyproject.toml`, `install.sh`, `.github/` |
 
-### The wrist feature (`muse-cli wrist`)
+### The wrist feature (`  -cli wrist`)
 
-- Install the extra: `pip install 'muse-cli[wrist]'` (`bleak` for BLE, `sounddevice` for the mic;
+- Install the extra: `pip install '  -cli[wrist]'` (`bleak` for BLE, `sounddevice` for the mic;
   falls back to `ffmpeg` / `arecord` for audio).
-- Run `muse-cli wrist` in the foreground, or open the full-screen app (`trd`) and the watch is
+- Run `  -cli wrist` in the foreground, or open the full-screen app (`trd`) and the watch is
   searched for automatically. `/watch` reconnects, `/watch off` disconnects.
-- Last watch BLE address and primed side chats live in `~/.config/muse-cli/wrist.json`.
+- Last watch BLE address and primed side chats live in `~/.config/  -cli/wrist.json`.
 - Only one device can hold the watch's single BLE link — turn phone Bluetooth off and keep the
   watch awake. On macOS, allow Bluetooth and microphone access for your terminal.
 - Watch protocol constants used by the daemon (from the knowledge base): advertised name
@@ -168,9 +168,9 @@ exposes the agent through three interfaces:
   write chunks.
 
 For installation, login (Firefox / Chromium on macOS / agent-browser / cookies by hand), the full
-command reference and development notes, read [`muse-cli/README.md`](muse-cli/README.md) and
-[`muse-cli/AGENTS.md`](muse-cli/AGENTS.md). `muse-cli` is a copy of the MIT-licensed
-[`nikships/muse-cli`](https://github.com/nikships/muse-cli) project (v0.3.38) with the watch
+command reference and development notes, read [`  -cli/README.md`](  -cli/README.md) and
+[`  -cli/AGENTS.md`](  -cli/AGENTS.md). `  -cli` is a copy of the MIT-licensed
+[`nikships/  -cli`](https://github.com/nikships/  -cli) project (v0.3.38) with the watch
 integration added.
 
 ---
@@ -247,7 +247,7 @@ frames — and the exact `layout_F.png` layout.
 | `animated_face_rev5.bin`, `animated_face_rev6.bin` | Kept earlier builds for reference. |
 | `preview_full.png`, `preview_half.png`, `preview_closed.png`, `preview_states.png` | The three distinct faces + side-by-side contact sheet, generated by `make_face.py`. |
 | `upload_run8.log` … `upload_run13.log` | Complete live upload logs (rev 5 → rev 8). |
-| `muse-cli-architecture.md` | Plain-English guide to the `muse-cli` harness: 7 layers, message flow, process/network map, state files, repo map. |
+| `  -cli-architecture.md` | Plain-English guide to the `  -cli` harness: 7 layers, message flow, process/network map, state files, repo map. |
 
 ### Usage
 
@@ -274,7 +274,7 @@ uv run --with pillow python make_face.py -o my_face.bin --preview-dir previews
 Upload to the watch:
 
 ```bash
-# close the full-screen app / `muse-cli wrist` first — only one BLE central at a time
+# close the full-screen app / `  -cli wrist` first — only one BLE central at a time
 uv run --with bleak python -u upload_watchface.py animated_face.bin \
     --chunk-delay 0.004 --activate --log upload_run13.log
 ```
@@ -290,7 +290,7 @@ uv run --with bleak python watch_diag.py --duration 15 --interval 1.0 --query
 - Mac Bluetooth **ON**; phone Bluetooth **OFF** (NoiseFit holds the single BLE link).
 - Watch **awake** and near the Mac; **do not** pair it in macOS System Settings.
 - The terminal app has macOS Bluetooth permission (System Settings → Privacy & Security → Bluetooth).
-- Close `trd` / `muse-cli wrist` while uploading a watchface (it holds the BLE connection).
+- Close `trd` / `  -cli wrist` while uploading a watchface (it holds the BLE connection).
 - Keep `--chunk-delay 0.004`; do not drop to `0.0` on macOS CoreBluetooth.
 
 ---
@@ -397,7 +397,7 @@ TX packets):
 > those scripts are **not** part of this repository — only their findings and protocol notes are
 > preserved in the knowledge base. The watchface tooling in [`watchface/`](watchface/) was rebuilt
 > from that spec and lives here; the wrist daemon lives in
-> [`muse-cli/src/muse_cli/wrist.py`](muse-cli/src/muse_cli/wrist.py).
+> [`  -cli/src/  _cli/wrist.py`](  -cli/src/  _cli/wrist.py).
 
 ---
 
@@ -405,7 +405,7 @@ TX packets):
 
 | Item | Status |
 | --- | --- |
-| Wrist trigger loop (tap → record → transcribe → Thursday → notify) | **Working** — confirmed live on 10 Dec 2026; implemented in `muse-cli wrist` and the TUI |
+| Wrist trigger loop (tap → record → transcribe → Thursday → notify) | **Working** — confirmed live on 10 Dec 2026; implemented in `  -cli wrist` and the TUI |
 | Watch identity, GATT profile, AB protocol, health data | **Confirmed** on this unit (see knowledge base) |
 | Quick-reply wrist menu, emoji rendering, time sync, alarms | **Confirmed** live (§16, §18, §24) |
 | Animated watchface rev 8 (`layout_F.png` 3-state blink) | **Built, uploaded (run 13), user-confirmed working** on the watch |
@@ -420,8 +420,8 @@ TX packets):
 ## Credits & license
 
 - **Project, research & watchface:** Harshit (`Itsharshitgoat`).
-- **`muse-cli/`:** MIT © 2026 Nik Ships — [`nikships/muse-cli`](https://github.com/nikships/muse-cli),
-  with the Noise X-Fit 1 wrist integration added. See [`muse-cli/LICENSE`](muse-cli/LICENSE).
+- **`  -cli/`:** MIT © 2026 Nik Ships — [`nikships/  -cli`](https://github.com/nikships/  -cli),
+  with the Noise X-Fit 1 wrist integration added. See [`  -cli/LICENSE`](  -cli/LICENSE).
 - **This repository:** MIT © 2026 Harshit — see [`LICENSE`](LICENSE).
 
 > *"Calling Thursday from the watch."* — the wrist tap goes out, the task gets done, and a two-line
