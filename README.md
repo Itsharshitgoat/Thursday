@@ -4,8 +4,7 @@
 
 ### Calling Thursday from the watch.
 
-A **Noise X-Fit 1 (HRX Edition)** smartwatch turned into a wrist trigger for a personal
-[Muse (muse.ai)](https://muse.ai) AI agent — together with the terminal harness that powers it,
+A **Noise X-Fit 1 (HRX Edition)** smartwatch turned into a wrist trigger for a personal AI agent — together with the terminal harness that powers it,
 the custom animated watchface toolchain built for it, and the complete reverse-engineering report
 behind it.
 
